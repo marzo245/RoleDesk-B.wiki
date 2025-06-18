@@ -12,7 +12,7 @@ El trabajo remoto ha crecido rápidamente, pero las herramientas actuales ofrece
 
 ## Problema que se resuelve
 
-Falta de integración real entre presencia digital, comunicación y colaboración activa (control remoto y asistencia directa).
+Falta de integración real entre presencia digital, comunicación y colaboración activa (combinación entre anyDesk y Gather.town).
 
 ## Arquitectura esperada
 
