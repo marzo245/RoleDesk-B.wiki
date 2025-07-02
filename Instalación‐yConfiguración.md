@@ -6,8 +6,8 @@
 - **Node.js**: 18.0+ (LTS recomendado)
 - **npm**: 9.0+ o **pnpm**: 8.0+
 - **Git**: 2.30+
-- **PostgreSQL**: 14+ (opcional para desarrollo local)
-- **Redis**: 6.0+ (opcional para desarrollo local)
+- **Cuenta de Supabase**: Para base de datos y autenticación
+- **Cuenta de Google**: Para OAuth (opcional)
 
 ### **🌐 Navegadores Soportados**
 - **Chrome**: 100+
@@ -19,34 +19,6 @@
 - **iOS**: 15.0+
 - **Android**: 10.0+ (API nivel 29+)
 
----
-
-## ⚡ **Instalación Rápida (Quick Start)**
-
-### **🔧 Configuración Automática**
-```bash
-# 1. Clonar el repositorio
-git clone https://github.com/usuario/proyecto_arsw_salareuniones.git
-cd proyecto_arsw_salareuniones
-
-# 2. Ejecutar script de setup automático
-chmod +x setup.sh
-./setup.sh
-
-# 3. El script automáticamente:
-# - Instala dependencias del frontend y backend
-# - Crea archivos .env con valores por defecto
-# - Inicia servicios locales de desarrollo
-# - Abre la aplicación en el navegador
-```
-
-### **🎯 Acceso Inmediato**
-Después del setup automático:
-- **Frontend**: http://localhost:3000
-- **Backend API**: http://localhost:5000
-- **Documentación API**: http://localhost:5000/docs
-
----
 
 ## 🏗️ **Instalación Manual Paso a Paso**
 
@@ -97,6 +69,9 @@ SUPABASE_URL=https://tu-proyecto.supabase.co
 SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 
+# ===== CORS CONFIGURATION =====
+FRONTEND_URL=http://localhost:3000
+ALLOWED_ORIGINS=http://localhost:3000,http://localhost:3001
 
 # ===== FILE UPLOADS =====
 MAX_FILE_SIZE=10485760  # 10MB
@@ -108,20 +83,23 @@ LOG_FILE=./logs/app.log
 
 # ===== WEBRTC =====
 STUN_SERVER=stun:stun.l.google.com:19302
-TURN_SERVER_URL=turn:your-turn-server.com:3478
-TURN_USERNAME=username
-TURN_PASSWORD=password
+# TURN servers opcionales para producción
+# TURN_SERVER_URL=turn:your-turn-server.com:3478
+# TURN_USERNAME=username
+# TURN_PASSWORD=password
 ```
 
 #### **Setup de Base de Datos**
 ```bash
-# Opción 1: Usar Supabase (Recomendado)
-# Ya configurado con las variables SUPABASE_* en .env
+# Configuración con Supabase (Método principal)
+# 1. Crear cuenta en https://supabase.com
+# 2. Crear nuevo proyecto
+# 3. Obtener URL y Keys del dashboard
+# 4. Configurar variables en .env (ver sección anterior)
+# 5. El schema se crea automáticamente en el primer uso
 
-# Opción 2: PostgreSQL local
-createdb roledesk
-npm run db:migrate
-npm run db:seed
+# Verificar conexión
+npm run db:check
 ```
 
 ### **3️⃣ Configuración del Frontend**
@@ -273,7 +251,6 @@ npm run dev:debug
 # Output esperado:
 # [INFO] Server starting on port 5000
 # [INFO] Connected to Supabase
-# [INFO] Redis connection established
 # [INFO] Socket.IO server ready
 # [INFO] 🚀 Server ready at http://localhost:5000
 ```
@@ -333,7 +310,7 @@ docker-compose --version
 # 2. Crear archivo .env para Docker
 cp .env.docker.example .env.docker
 
-# 3. Levantar todos los servicios
+# 3. Levantar servicios de desarrollo
 docker-compose up -d
 
 # 4. Ver logs
@@ -342,8 +319,6 @@ docker-compose logs -f
 # 5. Acceder a la aplicación
 # Frontend: http://localhost:3000
 # Backend: http://localhost:5000
-# PostgreSQL: localhost:5432
-# Redis: localhost:6379
 ```
 
 ### **📁 Archivos de Configuración Docker**
@@ -366,6 +341,8 @@ services:
     environment:
       - NEXT_PUBLIC_API_URL=http://backend:5000
       - NEXT_PUBLIC_WS_URL=ws://backend:5000
+      - NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
+      - NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
     depends_on:
       - backend
     networks:
@@ -383,55 +360,12 @@ services:
       - /app/node_modules
     environment:
       - NODE_ENV=development
-      - DATABASE_URL=postgresql://postgres:password@postgres:5432/roledesk
-      - REDIS_URL=redis://redis:6379
-    depends_on:
-      - postgres
-      - redis
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY}
+      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+      - FRONTEND_URL=http://frontend:3000
     networks:
       - roledesk-network
-
-  # PostgreSQL Database
-  postgres:
-    image: postgres:15-alpine
-    ports:
-      - "5432:5432"
-    environment:
-      - POSTGRES_DB=roledesk
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=password
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
-    networks:
-      - roledesk-network
-
-  # Redis Cache
-  redis:
-    image: redis:7-alpine
-    ports:
-      - "6379:6379"
-    volumes:
-      - redis_data:/data
-    networks:
-      - roledesk-network
-
-  # PgAdmin (Opcional)
-  pgadmin:
-    image: dpage/pgadmin4
-    ports:
-      - "8080:80"
-    environment:
-      - PGADMIN_DEFAULT_EMAIL=admin@roledesk.dev
-      - PGADMIN_DEFAULT_PASSWORD=admin
-    depends_on:
-      - postgres
-    networks:
-      - roledesk-network
-
-volumes:
-  postgres_data:
-  redis_data:
 
 networks:
   roledesk-network:
@@ -455,10 +389,9 @@ docker-compose logs frontend
 
 # Acceder a contenedor para debugging
 docker-compose exec backend bash
-docker-compose exec postgres psql -U postgres -d roledesk
 
-# Limpiar volumes y rebuild completo
-docker-compose down -v
+# Limpiar y rebuild completo
+docker-compose down
 docker-compose build --no-cache
 docker-compose up -d
 ```
@@ -698,8 +631,12 @@ PORT=3001 npm run dev
 cd RoleDesk_B
 npm run db:check
 
-# O verificar PostgreSQL local
-pg_isready -h localhost -p 5432
+# Verificar variables de entorno
+echo $SUPABASE_URL
+echo $SUPABASE_ANON_KEY
+
+# Verificar que el proyecto Supabase esté activo
+# Ir a https://supabase.com/dashboard
 ```
 
 #### **Error: WebRTC no funciona**
@@ -744,10 +681,6 @@ curl -f http://localhost:3000 || echo "❌ Frontend not responding"
 echo "🗄️ Checking Database..."
 cd RoleDesk_B && npm run db:ping || echo "❌ Database not responding"
 
-# Redis Health (if configured)
-echo "⚡ Checking Redis..."
-redis-cli ping || echo "⚠️ Redis not available (optional)"
-
 echo "✅ Health check complete"
 ```
 
@@ -764,3 +697,119 @@ echo "✅ Health check complete"
 *Si encuentras problemas, consulta nuestra sección de troubleshooting o abre un issue en GitHub*
 
 </div>
+
+---
+
+## ⚙️ **Configuración Específica de RoleDesk**
+
+### **🎯 Arquitectura Simplificada**
+
+RoleDesk utiliza una arquitectura simple y moderna:
+- **Frontend**: Next.js 15 + TypeScript + Tailwind CSS
+- **Backend**: Node.js + Express + Socket.io
+- **Base de Datos**: Supabase (PostgreSQL en la nube)
+- **Autenticación**: Supabase Auth + Google OAuth
+- **Storage**: Supabase Storage para archivos
+- **Real-time**: Socket.io para comunicación en tiempo real
+- **Video/Audio**: WebRTC nativo del navegador
+
+### **📦 Servicios Externos Requeridos**
+
+#### **1. Supabase (Obligatorio)**
+```bash
+# ✅ Propósito: Base de datos, autenticación, storage
+# 🌐 Cómo obtener: https://supabase.com (plan gratuito disponible)
+# 📝 Configuración: Ver sección "Supabase Setup" arriba
+```
+
+#### **2. Google OAuth (Opcional)**
+```bash
+# ✅ Propósito: Autenticación con Google
+# 🌐 Cómo obtener: https://console.cloud.google.com
+# 📝 Configuración: Ver sección "Google OAuth Setup" arriba
+```
+
+#### **3. TURN Server (Opcional - Solo para producción)**
+```bash
+# ✅ Propósito: WebRTC para usuarios detrás de NAT/firewall estricto
+# 🌐 Opciones: Twilio, Metered.ca, o self-hosted coturn
+# 📝 Solo necesario si tienes problemas de conectividad WebRTC
+```
+
+### **🔧 Scripts de NPM Disponibles**
+
+#### **Backend (RoleDesk_B)**
+```json
+{
+  "scripts": {
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "lint": "eslint src --ext .ts",
+    "lint:fix": "eslint src --ext .ts --fix",
+    "db:check": "node scripts/check-db.js",
+    "db:ping": "node scripts/ping-supabase.js"
+  }
+}
+```
+
+#### **Frontend (RoleDesk_F)**
+```json
+{
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "type-check": "tsc --noEmit"
+  }
+}
+```
+
+### **📁 Estructura de Archivos de Configuración**
+
+```
+proyecto_arsw_salareuniones/
+├── RoleDesk_B/
+│   ├── .env                 # Variables de entorno backend
+│   ├── .env.example         # Template de variables
+│   ├── package.json         # Dependencias backend
+│   └── tsconfig.json        # Configuración TypeScript
+├── RoleDesk_F/
+│   ├── .env.local           # Variables de entorno frontend
+│   ├── .env.example         # Template de variables
+│   ├── package.json         # Dependencias frontend
+│   ├── next.config.js       # Configuración Next.js
+│   └── tailwind.config.js   # Configuración Tailwind
+└── docker-compose.yml       # Configuración Docker (opcional)
+```
+
+### **🚨 Variables de Entorno Críticas**
+
+#### **Mínimas para que funcione:**
+```env
+# Backend (.env)
+SUPABASE_URL=https://tu-proyecto.supabase.co
+SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+# Frontend (.env.local)
+NEXT_PUBLIC_API_URL=http://localhost:5000
+NEXT_PUBLIC_SUPABASE_URL=https://tu-proyecto.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+#### **Para funcionalidad completa:**
+```env
+# Agregar Google OAuth
+GOOGLE_CLIENT_ID=tu-client-id.googleusercontent.com
+GOOGLE_CLIENT_SECRET=tu-client-secret
+
+# Para producción
+NEXT_PUBLIC_APP_URL=https://tu-dominio.com
+```
+
+---
