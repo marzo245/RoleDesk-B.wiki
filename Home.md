@@ -40,9 +40,8 @@ RoleDesk es una **plataforma moderna de oficina virtual** que permite a equipos 
 ```
 Frontend: Next.js 15 + TypeScript + Tailwind CSS + PixiJS
 Backend:  Node.js + Express + Socket.IO + TypeScript
-Database: Supabase (PostgreSQL) + Redis Cache
+Database: Supabase (PostgreSQL) 
 Auth:     Supabase Auth + OAuth (Google)
-Deploy:   Vercel (Frontend) + Railway (Backend)
 ```
 
 ---
@@ -54,11 +53,11 @@ Deploy:   Vercel (Frontend) + Railway (Backend)
 | 🎨 Frontend UI | ████████████ 100% | ✅ Completo |
 | ⚙️ Backend API | ████████████ 100% | ✅ Completo |
 | 🔌 Real-time Sockets | ████████████ 100% | ✅ Completo |
-| 🎥 Video Chat | ████████████ 100% | ✅ Completo |
+| 🎥 Video Chat | ███████████░ 90% | 🔄 En progreso |
 | 🗺️ Map Editor | ████████████ 100% | ✅ Completo |
 | 🔐 Authentication | ████████████ 100% | ✅ Completo |
 | 📱 Mobile UI | ██████████░░ 85% | 🔄 En progreso |
-| 🧪 Testing | ████████░░░░ 80% | 🔄 En progreso |
+| 🧪 Testing | █████░░░░░░░ 40% | 🔄 En progreso |
 
 ---
 
@@ -120,14 +119,6 @@ Este proyecto es **open source** bajo licencia GPL v3. Las contribuciones son bi
 4. **Testing** completo de la funcionalidad
 5. **Pull Request** con descripción detallada
 
----
-
-## 📞 **Contacto y Soporte**
-
-- **📧 Email**: contacto@roledesk.dev
-- **🐛 Issues**: [GitHub Issues](https://github.com/usuario/proyecto_arsw_salareuniones/issues)
-- **💬 Discusiones**: [GitHub Discussions](https://github.com/usuario/proyecto_arsw_salareuniones/discussions)
-- **📖 Documentación**: Esta Wiki
 
 ---
 
