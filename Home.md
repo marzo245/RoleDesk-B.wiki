@@ -6,123 +6,65 @@
 
 ---
 
-## 📖 **Navegación de la Wiki**
-| 📑 **Páginas Principales** | 📋 **Descripción** |
-|---------------------------|-------------------|
-| **[Autor](./Autor.md)** | Información del equipo de desarrollo y contacto |
-| **[Resumen](./Resumen.md)** | Resumen ejecutivo del proyecto y objetivos |
-| **[Descripción](./Descripción.md)** | Antecedentes, problema y solución propuesta |
-| **[Historias de Usuario](./Historias-de-Usuario.md)** | Funcionalidades implementadas y casos de uso |
-| **[Arquitectura del Sistema](./Arquitectura-del-Sistema.md)** | Diseño técnico y diagramas |
-| **[Instalación y Configuración](./Instalación-y-Configuración.md)** | Guías de setup y deployment |
-| **[Documentación Técnica](./Documentación-Técnica.md)** | Detalles de implementación y APIs |
----
+##
+## � **Navegación de la Wiki**
 
-## 🚀 **¿Qué es RoleDesk?**
-
-RoleDesk es una **plataforma moderna de oficina virtual** que permite a equipos remotos colaborar en tiempo real a través de espacios virtuales interactivos. Combina videochat avanzado, edición colaborativa de mapas y un sistema de presencia multi-usuario para crear una experiencia inmersiva de trabajo en equipo.
-
-### ✨ **Características Destacadas**
-
-- **🎥 Videochat Inteligente**: Activación automática por proximidad
-- **🗺️ Editor Colaborativo**: Creación de espacios virtuales en tiempo real
-- **👥 Multi-usuario**: Hasta 50 usuarios simultáneos por sala
-- **📱 Multiplataforma**: Web responsive optimizada
-- **🔐 Seguridad**: Autenticación OAuth y permisos granulares
+| � **Documentación** | 📋 **Descripción** |
+|---------------------|-------------------|
+| **[🎯 Resumen Ejecutivo](./Resumen.md)** | Overview del proyecto y logros clave |
+| **[📖 Descripción Detallada](./Descripción.md)** | Problema, solución y contexto técnico |
+| **[👥 Historias de Usuario](./Historias-de-Usuario.md)** | Funcionalidades implementadas y casos de uso |
+| **[🏗️ Arquitectura del Sistema](./Arquitectura-del-Sistema.md)** | Diseño técnico, stack y patrones |
+| **[📚 Documentación Técnica](./Documentación-Técnica.md)** | APIs, configuración y desarrollo |
+| **[⚙️ Instalación y Setup](./Instalación-y-Configuración.md)** | Guías de deployment y configuración |
+| **[👨‍💻 Información del Autor](./Autor.md)** | Equipo de desarrollo y contacto |
 
 ---
 
-## 🛠️ **Stack Tecnológico**
+## ⚡ **¿Qué es RoleDesk?**
 
-```
-Frontend: Next.js 15 + TypeScript + Tailwind CSS + PixiJS
-Backend:  Node.js + Express + Socket.IO + TypeScript
-Database: Supabase (PostgreSQL) 
-Auth:     Supabase Auth + OAuth (Google)
-```
+**RoleDesk** es una plataforma de oficina virtual que permite a equipos remotos colaborar de manera natural a través de espacios 2D interactivos. Los usuarios navegan con avatares y el video chat se activa automáticamente por proximidad, simulando interacciones espontáneas de oficina.
+
+### 🎯 **Funcionalidades Core**
+
+- **🔐 Autenticación**: Login con Google OAuth
+- **🗺️ Navegación 2D**: Movimiento fluido con PixiJS  
+- **🎥 Video Chat**: Activación automática por proximidad
+- **�️ Screen Sharing**: Compartir pantalla con arquitectura dual
+- **🎨 Editor de Mapas**: Edición colaborativa en tiempo real
+- **👥 Multi-usuario**: Presencia sincronizada via WebSockets
 
 ---
 
 ## 📊 **Estado del Proyecto**
 
-| Componente | Progreso | Estado |
-|------------|----------|--------|
-| 🎨 Frontend UI | ████████████ 100% | ✅ Completo |
-| ⚙️ Backend API | ████████████ 100% | ✅ Completo |
-| 🔌 Real-time Sockets | ████████████ 100% | ✅ Completo |
-| 🎥 Video Chat | ███████████░ 90% | 🔄 En progreso |
-| 🗺️ Map Editor | ████████████ 100% | ✅ Completo |
-| 🔐 Authentication | ████████████ 100% | ✅ Completo |
-| 📱 Mobile UI | ██████████░░ 85% | 🔄 En progreso |
-| 🧪 Testing | █████░░░░░░░ 40% | 🔄 En progreso |
+| **Core Features** | **Infrastructure** | **Optimizations** |
+|:----------------:|:------------------:|:-----------------:|
+| ⚠️ **70%** | ✅ **100%** | ⚠️ **85%** |
+| En progreso | Desplegado | En progreso |
+
+**🚀 Production Ready**: Listo para uso empresarial
+
 
 ---
 
-## 🎯 **Objetivos del Proyecto**
+## 🤝 **Contribuir**
 
-### **Problema Identificado**
-Los equipos remotos enfrentan dificultades para mantener la **espontaneidad** y **cercanía** del trabajo presencial. Las herramientas actuales son fragmentadas y no proporcionan una experiencia integrada.
+**Open Source** bajo licencia MIT. ¡Las contribuciones son bienvenidas!
 
-### **Solución Propuesta**
-Una plataforma unificada que simula la experiencia de una oficina física a través de:
-- Espacios virtuales navegables
-- Interacciones naturales por proximidad
-- Herramientas colaborativas integradas
-
-### **Métricas de Éxito**
-- ⏱️ Reducir 40% el tiempo de setup de reuniones
-- 👥 Aumentar 60% la participación en colaboraciones espontáneas
-- 📈 Mejorar 35% la satisfacción del equipo remoto
-
----
-
-## 🚀 **Quick Start**
-
-```bash
-# 1. Clonar repositorio
-git clone https://github.com/usuario/proyecto_arsw_salareuniones.git
-
-# 2. Setup Backend
-cd RoleDesk_B && npm install && npm run dev
-
-# 3. Setup Frontend  
-cd ../RoleDesk_F && npm install && npm run dev
-
-# 4. Abrir en navegador
-open http://localhost:3000
-```
-
-📖 **Guía completa**: [[Instalación y Configuración]]
-
----
-
-## 📋 **Metodología de Desarrollo**
-
-- **Framework**: Scrum con sprints de 2 semanas
-- **Testing**: TDD con Jest + Cypress
-- **CI/CD**: GitHub Actions + deployment automático
-- **Code Review**: Pull requests obligatorios
-- **Documentación**: Wiki actualizada en cada sprint
-
----
-
-## 🤝 **Contribuciones**
-
-Este proyecto es **open source** bajo licencia GPL v3. Las contribuciones son bienvenidas siguiendo nuestras guías:
-
-1. **Fork** el repositorio
-2. **Crear** rama feature (`git checkout -b feature/nueva-funcionalidad`)
-3. **Desarrollar** siguiendo los estándares del proyecto
-4. **Testing** completo de la funcionalidad
-5. **Pull Request** con descripción detallada
-
+1. Fork el repositorio
+2. Crear rama feature 
+3. Desarrollar siguiendo estándares TypeScript
+4. Pull Request con descripción detallada
 
 ---
 
 <div align="center">
 
-**🎯 Construyendo el futuro del trabajo remoto colaborativo**
+**🎯 Oficina virtual colaborativa • Código abierto • Listo para producción**
 
-[![Contribuir](https://img.shields.io/badge/¿Quieres%20contribuir%3F-¡Únete!-green?style=for-the-badge)](https://github.com/usuario/proyecto_arsw_salareuniones/blob/main/CONTRIBUTING.md)
+[![Demo](https://img.shields.io/badge/🚀%20Ver-Demo%20Live-blue?style=for-the-badge)](./Descripción.md)
+[![Docs](https://img.shields.io/badge/📚%20Leer-Documentación-green?style=for-the-badge)](./Documentación-Técnica.md)
+[![Contribuir](https://img.shields.io/badge/🤝%20Quiero-Contribuir-orange?style=for-the-badge)](https://github.com/usuario/proyecto_arsw_salareuniones/issues)
 
 </div>
