@@ -153,59 +153,10 @@ function detectProximity(user1: User, user2: User): boolean {
 
 ## 🗄️ **Base de Datos (Supabase)**
 
-### **📊 Schema Principal**
+### Diagrama de base de datos
 
-```sql
--- Organizaciones
-organizations {
-  id: UUID PRIMARY KEY
-  name: VARCHAR(255)
-  slug: VARCHAR(100) UNIQUE
-  settings: JSONB
-  created_at: TIMESTAMPTZ
-}
+![image](https://github.com/user-attachments/assets/6c7ce746-3663-4a59-a825-bc41017481b4)
 
--- Espacios virtuales
-realms {
-  id: UUID PRIMARY KEY
-  organization_id: UUID REFERENCES organizations(id)
-  name: VARCHAR(255)
-  map_data: JSONB
-  share_token: VARCHAR(50)
-  created_at: TIMESTAMPTZ
-}
-
--- Miembros de organizaciones
-organization_members {
-  id: UUID PRIMARY KEY
-  organization_id: UUID REFERENCES organizations(id)
-  user_id: UUID REFERENCES auth.users(id)
-  role: user_role
-  joined_at: TIMESTAMPTZ
-}
-```
-
-### **🔐 Row Level Security (RLS)**
-
-```sql
--- Solo miembros pueden ver organizaciones
-CREATE POLICY "Members can view organizations" ON organizations
-FOR SELECT USING (
-  id IN (
-    SELECT organization_id FROM organization_members 
-    WHERE user_id = auth.uid()
-  )
-);
-
--- Solo admins pueden editar mapas
-CREATE POLICY "Admins can edit realms" ON realms
-FOR UPDATE USING (
-  organization_id IN (
-    SELECT organization_id FROM organization_members 
-    WHERE user_id = auth.uid() AND role IN ('admin', 'editor')
-  )
-);
-```
 
 ---
 
@@ -250,56 +201,33 @@ function compressMapData(mapData: MapData): CompressedMapData {
 
 ---
 
-## 🚀 **Deployment Architecture**
+## **☁️ Diagrama de infraestructura**
 
-### **☁️ Arquitectura de Producción**
-
-```mermaid
-graph LR
-    subgraph "Vercel Edge Network"
-        CDN[Global CDN]
-        EDGE[Edge Functions]
-    end
-    
-    subgraph "Railway Cloud"
-        API[Node.js API]
-        WS[Socket.IO Server]
-    end
-    
-    subgraph "Supabase Cloud"
-        DB[(PostgreSQL)]
-        AUTH[Auth Service]
-        STORAGE[File Storage]
-    end
-    
-    subgraph "Agora Cloud"
-        RTC[WebRTC Servers]
-        TURN[TURN Servers]
-    end
-    
-    CDN --> API
-    EDGE --> WS
-    API --> DB
-    API --> AUTH
-    WS --> STORAGE
-    CDN --> RTC
-```
+![image](https://github.com/user-attachments/assets/86e8b27c-b872-4c34-bbbf-5de45b8b4273)
 
 ### **🔧 Variables de Entorno**
 
 ```bash
-# Frontend (.env.local)
-NEXT_PUBLIC_API_URL=https://api.roledesk.com
-NEXT_PUBLIC_SUPABASE_URL=https://proyecto.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1...
-NEXT_PUBLIC_AGORA_APP_ID=agora-app-id
+# Supabase
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url_here
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key_here
+
+# Application URLs
+NEXT_PUBLIC_BASE_URL=http://localhost:3000(Cambia si esta desplegado)
+NEXT_PUBLIC_BACKEND_URL=http://localhost:3001(Cambia si esta desplegado)
+
+# Service Role (for server-side operations)
+SERVICE_ROLE=your_service_role_key_here
+
+# Agora.io Video Chat
+NEXT_PUBLIC_AGORA_APP_ID=your_agora_app_id_here
+APP_CERTIFICATE=your_agora_app_certificate_here
+
 
 # Backend (.env)
-SUPABASE_URL=https://proyecto.supabase.co
-SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1...
-SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1...
-FRONTEND_URL=https://roledesk.com
-PORT=5000
+FRONTEND_URL=http://localhost:3000(Cambia si esta desplegado)
+SUPABASE_URL=
+SERVICE_ROLE=
 ```
 
 ---
