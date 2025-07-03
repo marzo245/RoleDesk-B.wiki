@@ -9,16 +9,15 @@
 ##
 ## � **Navegación de la Wiki**
 
-| � **Documentación** | 📋 **Descripción** |
-|---------------------|-------------------|
-| **[🎯 Resumen Ejecutivo](./Resumen.md)** | Overview del proyecto y logros clave |
-| **[📖 Descripción Detallada](./Descripción.md)** | Problema, solución y contexto técnico |
-| **[👥 Historias de Usuario](./Historias-de-Usuario.md)** | Funcionalidades implementadas y casos de uso |
-| **[🏗️ Arquitectura del Sistema](./Arquitectura-del-Sistema.md)** | Diseño técnico, stack y patrones |
-| **[📚 Documentación Técnica](./Documentación-Técnica.md)** | APIs, configuración y desarrollo |
-| **[⚙️ Instalación y Setup](./Instalación-y-Configuración.md)** | Guías de deployment y configuración |
-| **[👨‍💻 Información del Autor](./Autor.md)** | Equipo de desarrollo y contacto |
-
+| 📑 **Páginas Principales** | 📋 **Descripción** |
+|---------------------------|-------------------|
+| **[Autor](./Autor.md)** | Información del equipo de desarrollo y contacto |
+| **[Resumen](./Resumen.md)** | Resumen ejecutivo del proyecto y objetivos |
+| **[Descripción](./Descripción.md)** | Antecedentes, problema y solución propuesta |
+| **[Historias de Usuario](./Historias-de-Usuario.md)** | Funcionalidades implementadas y casos de uso |
+| **[Arquitectura del Sistema](./Arquitectura-del-Sistema.md)** | Diseño técnico y diagramas |
+| **[Instalación y Configuración](./Instalación-y-Configuración.md)** | Guías de setup y deployment |
+| **[Documentación Técnica](./Documentación-Técnica.md)** | Detalles de implementación y APIs |spacios Virtuales Colaborativos
 ---
 
 ## ⚡ **¿Qué es RoleDesk?**
@@ -63,7 +62,7 @@
 
 **🎯 Oficina virtual colaborativa • Código abierto • Listo para producción**
 
-[![Demo](https://img.shields.io/badge/🚀%20Ver-Demo%20Live-blue?style=for-the-badge)](./Descripción.md)
+[![Demo](https://img.shields.io/badge/🚀%20Ver-Demo%20Live-blue?style=for-the-badge)](https://role-desk-f.vercel.app/)
 [![Docs](https://img.shields.io/badge/📚%20Leer-Documentación-green?style=for-the-badge)](./Documentación-Técnica.md)
 [![Contribuir](https://img.shields.io/badge/🤝%20Quiero-Contribuir-orange?style=for-the-badge)](https://github.com/usuario/proyecto_arsw_salareuniones/issues)
 
