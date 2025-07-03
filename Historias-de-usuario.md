@@ -48,17 +48,22 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 
 ---
 
-## **Historia 2: Sistema de Roles**
+## **Historia 2: Sistema de Permisos y Control de Acceso**
 
-**Como** administrador de equipo  
-**Quiero** controlar los permisos de los miembros  
-**Para** gestionar quién puede editar espacios
+**Como** owner de un realm  
+**Quiero** controlar quién tiene acceso a mi espacio  
+**Para** mantener privacidad y seguridad del equipo
 
 ### **¿Qué se implementó?**
-- Roles básicos: Viewer, Editor, Admin
-- Control de permisos para edición de mapas
-- Gestión de miembros de organizaciones (`ManageChild.tsx`)
-- Interface de administración con dropdown de acciones
+- **Distinción Owner/Usuario**: El creador del realm tiene control total, otros usuarios tienen acceso básico
+- **Control de acceso granular** por realm con `owner_id` en base de datos
+- **Sistema de invitaciones** mediante `share_id` para acceso controlado
+- **Configuración de privacidad** (`only_owner` flag) para restringir acceso
+- **Row Level Security (RLS)** en Supabase para protección a nivel de base de datos
+- **Gestión de miembros** con interface de administración (`ManageChild.tsx`)
+- **Links de invitación seguros** con regeneración para revocar acceso
+
+**⚠️ Nota**: No existe un sistema de roles granulares (Viewer/Editor/Admin). El sistema se basa en Owner (control total) vs Usuario (participación básica).
 
 ---
 
@@ -83,6 +88,41 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 - Mapas definidos en JSON (`defaultmap.json`, `officemap.json`)
 - Sistema de coordenadas preciso para posicionamiento
 - Optimización de sprites y caching inteligente
+- **Zonas especiales de reunión** con detección automática de entrada/salida
+
+### **Zonas de Reunión Automáticas:**
+- Áreas predefinidas en el mapa que activan llamadas automáticamente
+- Detección de entrada/salida de usuarios en tiempo real
+- Conexión automática de video chat cuando múltiples usuarios entran
+- Configuración flexible de zonas por tipo de espacio (salas de reuniones, áreas de brainstorming, etc.)
+
+---
+
+## **Historia 3.5: Zonas de Reunión Automáticas**
+
+**Como** miembro del equipo  
+**Quiero** que se activen llamadas automáticamente cuando entro a salas de reuniones  
+**Para** tener un comportamiento natural como en oficinas físicas
+
+### **¿Qué se implementó?**
+- **Zonas especiales en mapas** definidas como áreas de reunión
+- **Detección automática** de entrada y salida de usuarios
+- **Activación automática** de video chat cuando múltiples usuarios están en la misma zona
+- **Configuración por tipo de zona**: salas de reuniones, áreas de brainstorming, espacios colaborativos
+- **Gestión inteligente** de conexiones grupales en tiempo real
+
+### **Mecánica de funcionamiento:**
+1. Usuario entra a una zona de reunión predefinida
+2. Sistema detecta la entrada y registra al usuario en esa zona
+3. Si hay otros usuarios en la misma zona, se establece conexión automática
+4. Video chat se activa automáticamente para todos los participantes
+5. Al salir de la zona, la conexión se mantiene o termina según configuración
+
+### **Características técnicas:**
+- Detección de colisiones con zonas especiales en PixiJS
+- Sincronización de estado de zonas via WebSockets
+- Gestión automática de grupos de llamada
+- Configuración flexible de comportamiento por zona
 
 ---
 
@@ -98,8 +138,10 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 - **Herramientas de dibujo avanzadas**: paredes, pisos, decoraciones
 - **Sistema de capas** para organizar elementos
 - **Preview en tiempo real** durante la edición
-- **Guardado automático** de cambios
+- **Guardado automático** de cambios en base de datos
 - **Gestión de spritesheet** con soporte para múltiples temas (village, city, etc.)
+- **Persistencia en Supabase** para mapas personalizados por organización
+- **Validación de integridad** de mapas antes del guardado
 
 ### **Componentes técnicos:**
 - `TileMenuGrid.tsx`: Grid de elementos disponibles
@@ -250,9 +292,9 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 **Para** mantener seguridad y organización
 
 ### **¿Qué se implementó?**
-- **Lista de miembros** con roles asignados
-- **Funciones administrativas**: invitar/remover usuarios
-- **Control de permisos** granular por funcionalidad
+- **Lista de miembros** con distinción Owner/Usuario
+- **Funciones administrativas**: invitar/revocar acceso mediante share links
+- **Control de permisos** basado en propiedad del realm
 - **Notificaciones** de cambios en el equipo
 - **Dropdown de acciones** (`AccountDropdown.tsx`) para gestión rápida
 
@@ -325,32 +367,240 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 
 ---
 
+# 💾 **Gestión de Datos y Persistencia**
+
+## **Historia 14: Almacenamiento y Sincronización de Mapas**
+
+**Como** administrador de espacios  
+**Quiero** que mis mapas personalizados se guarden automáticamente  
+**Para** no perder el trabajo y poder colaborar en el diseño
+
+### **¿Qué se implementó?**
+- **Base de datos PostgreSQL** con Supabase para almacenamiento
+- **Guardado automático** de mapas durante la edición
+- **Versionado de mapas** para recuperar cambios anteriores
+- **Sincronización en tiempo real** entre múltiples editores
+- **Validación de integridad** antes del guardado
+- **Backup automático** de configuraciones críticas
+
+### **Estructura de datos:**
+- **Tabla realms**: Organizaciones con `owner_id` y configuraciones
+- **Tabla profiles**: Perfiles de usuario con información básica
+- **Row Level Security (RLS)** para control de acceso automático
+- **Sistema de `share_id`** para invitaciones controladas
+- **Triggers de auditoría** para cambios importantes
+
+### **Características técnicas:**
+- Real-time subscriptions con Supabase
+- Compresión de datos JSON para mapas grandes
+- Índices optimizados para queries frecuentes
+- Row Level Security (RLS) para acceso granular
+
+---
+
+## **Historia 15: Zonas de Reunión Automáticas**
+
+**Como** usuario colaborando en equipo  
+**Quiero** que se activen automáticamente espacios de reunión cuando me acerco a áreas específicas  
+**Para** tener conversaciones grupales organizadas sin configuración manual
+
+### **¿Qué se implementó?**
+- **Detección automática** de zonas especiales en el mapa
+- **Activación por proximidad** de video chat grupal
+- **Áreas designadas** como espacios de reunión permanente
+- **Transición fluida** entre conversaciones individuales y grupales
+- **Configuración flexible** de comportamiento por zona
+
+### **Características técnicas:**
+- **Spatial partitioning** para detección eficiente de proximidad
+- **Configuración en editor** de mapas para marcar zonas especiales
+- **Activación automática** cuando 2+ usuarios entran en la zona
+- **Manejo inteligente** de streams de video para grupos grandes
+- **Notificaciones visuales** cuando se entra/sale de zonas de reunión
+
+### **Casos de uso:**
+- **Salas de reuniones virtuales** que se activan automáticamente
+- **Áreas de brainstorming** con video chat grupal
+- **Espacios de presentación** con screen sharing automático
+- **Zonas de coffee break** para conversaciones informales
+- **Áreas de trabajo colaborativo** con detección inteligente
+
+---
+
+# 💾 **Persistencia y Datos**
+
+## **Historia 16: Persistencia de Datos**
+
+**Como** owner de realm  
+**Quiero** que todos los cambios se guarden automáticamente  
+**Para** no perder el trabajo y tener historial de cambios
+
+### **¿Qué se implementó?**
+- **Guardado automático** de mapas cada 30 segundos durante edición
+- **Sincronización en tiempo real** entre múltiples editores
+- **Versionado automático** de cambios importantes
+- **Backup incremental** en base de datos PostgreSQL
+- **Recuperación automática** de datos en caso de problemas
+
+### **Estructura de datos:**
+- **Tabla realms**: Organizaciones con `owner_id` y configuraciones
+- **Tabla profiles**: Perfiles de usuario con información básica
+- **Row Level Security (RLS)** para control de acceso automático
+- **Sistema de `share_id`** para invitaciones controladas
+- **Triggers de auditoría** para cambios importantes
+
+### **Características técnicas:**
+- Real-time subscriptions con Supabase
+- Compresión de datos JSON para mapas grandes
+- Optimización de queries para performance
+- Indices automáticos para búsquedas rápidas
+- Cache inteligente para datos frecuentemente accedidos
+
+---
+
+# 📊 **Monitoreo y Observabilidad**
+
+## **Historia 17: Monitoreo del Sistema**
+
+**Como** administrador del sistema  
+**Quiero** visibilidad completa del estado de la aplicación  
+**Para** detectar problemas antes de que afecten a usuarios
+
+### **¿Qué se implementó?**
+- **Health checks** automáticos en backend
+- **Métricas de performance** en tiempo real
+- **Logging centralizado** de eventos importantes
+- **Alertas automáticas** para problemas críticos
+- **Dashboard de observabilidad** con métricas clave
+
+### **Métricas monitoreadas:**
+- **Conexiones simultáneas** de usuarios
+- **Latencia de WebSocket** events
+- **Uso de memoria** y CPU en servidor
+- **Queries de base de datos** y tiempo de respuesta
+- **Errores de video/audio** y rates de recuperación
+
+### **Arquitectura de monitoreo:**
+- **Logs estructurados** en formato JSON
+- **Métricas de negocio** (usuarios activos, realms creados)
+- **Alertas inteligentes** basadas en patrones
+- **Dashboards** para diferentes audiences (dev, ops, business)
+- **Incident response** automatizado para problemas críticos
+
+---
+
+# 🚀 **Infraestructura y Despliegue**
+
+## **Historia 18: Despliegue en Producción**
+
+**Como** equipo de desarrollo  
+**Queremos** una infraestructura confiable y escalable  
+**Para** ofrecer un servicio estable a nuestros usuarios
+
+### **¿Qué se implementó?**
+- **Frontend en Vercel**: Despliegue automático desde GitHub
+- **Backend en Railway**: Servidor Node.js con auto-scaling
+- **Base de datos Supabase**: PostgreSQL gestionado con backups automáticos
+- **CDN global** para assets estáticos y sprites
+- **SSL/TLS** automático en todos los endpoints
+
+### **Arquitectura de despliegue:**
+```
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│   Frontend      │    │    Backend      │    │   Database      │
+│   (Vercel)      │◄──►│   (Railway)     │◄──►│  (Supabase)     │
+│                 │    │                 │    │                 │
+│ - Next.js App   │    │ - Node.js API   │    │ - PostgreSQL    │
+│ - Static Assets │    │ - Socket.io     │    │ - Real-time     │
+│ - Auto Deploy   │    │ - Auto Scale    │    │ - Backups       │
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+```
+
+### **Características de producción:**
+- **CI/CD automático**: Deploy al hacer push a main branch
+- **Health checks**: Monitoreo automático de servicios
+- **Auto-scaling**: Escalado automático según demanda
+- **Logs centralizados**: Agregación de logs para debugging
+- **Métricas en tiempo real**: Monitoring de performance
+
+---
+
+## **Historia 17: Monitoreo y Observabilidad**
+
+**Como** administrador del sistema  
+**Quiero** monitorear el estado de la aplicación  
+**Para** detectar y resolver problemas proactivamente
+
+### **¿Qué se implementó?**
+- **Health endpoints** en backend para status checks
+- **Error tracking** con logs estructurados
+- **Performance monitoring** de WebRTC connections
+- **Database monitoring** con Supabase dashboard
+- **Alertas automáticas** para errores críticos
+
+### **Métricas importantes:**
+- Usuarios activos concurrentes
+- Latencia de video chat connections
+- Tasa de errores en API calls
+- Uso de recursos (CPU, memoria, bandwidth)
+- Tiempo de carga de mapas y assets
+
+---
+
+## **Historia 18: Escalabilidad y Performance**
+
+**Como** producto en crecimiento  
+**Queremos** que el sistema escale automáticamente  
+**Para** manejar más usuarios sin degradar la experiencia
+
+### **¿Qué se implementó?**
+- **Horizontal scaling** en Railway para backend
+- **Edge caching** con Vercel para frontend
+- **Database connection pooling** para optimizar queries
+- **Asset optimization** con compresión automática
+- **Load balancing** automático entre instancias
+
+### **Optimizaciones técnicas:**
+- Bundle splitting para carga inicial más rápida
+- Lazy loading de componentes pesados
+- Compresión de sprites y textures
+- Caching inteligente de mapas frecuentemente usados
+- WebSocket connection pooling para mejor throughput
+
+---
+
 # 🛠️ **Aspectos Técnicos Implementados**
 
 ## **Arquitectura del Sistema**
-- **Frontend**: Next.js 13+ + React 18 + TypeScript + Tailwind CSS
+- **Frontend**: Next.js 13+ + React 18 + TypeScript + Tailwind CSS (Vercel)
+- **Backend**: Node.js + Express + Socket.io (Railway)
 - **Rendering**: PixiJS para gráficos 2D de alta performance
-- **Backend**: Node.js + Express + Socket.io
 - **Database**: Supabase (PostgreSQL + Auth + Real-time subscriptions)
 - **WebRTC**: Agora SDK con arquitectura dual client
-- **Deployment**: Arquitectura separada frontend/backend
+- **CDN**: Vercel Edge Network para assets globales
+- **Monitoring**: Built-in observability con logs centralizados
 
 ## **Funcionalidades Core Implementadas**
 ✅ **Sistema completo de autenticación** con Google OAuth via Supabase  
 ✅ **Navegación fluida** en espacios virtuales 2D con PixiJS  
 ✅ **Video chat automático** por proximidad con Agora WebRTC  
+✅ **Zonas de reunión automáticas** con detección de entrada/salida  
 ✅ **Screen sharing avanzado** con arquitectura de dual client  
-✅ **Editor visual de mapas** con biblioteca extensible de elementos  
+✅ **Editor visual de mapas** con guardado automático en BD  
 ✅ **Sistema de presencia** en tiempo real via WebSockets  
 ✅ **Gestión completa** de organizaciones y permisos  
+✅ **Infraestructura escalable** con despliegue automático  
 ✅ **Interface moderna** y completamente responsiva
 
 ## **Características Técnicas Destacadas**
 - **🔄 Dual Stream Architecture**: Streams separados para cámara y pantalla
 - **⚡ Real-time Synchronization**: Posición y presencia via Socket.io
 - **🎮 Scalable Rendering**: PixiJS optimizado para múltiples usuarios
+- **🏛️ Smart Meeting Zones**: Detección automática de áreas de reunión
 - **🛡️ Robust Error Handling**: Recuperación automática de conexiones
 - **📈 Performance Optimization**: Lazy loading, caching y bundle splitting
+- **🚀 Production Infrastructure**: Auto-scaling en Railway y Vercel
+- **💾 Data Persistence**: PostgreSQL con real-time sync via Supabase
 - **🔧 Development Tools**: Hot reload, TypeScript strict mode, debugging tools
 
 ---
@@ -377,24 +627,4 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 - Optimizar timing de reconexiones tras cambios de dispositivos
 - Añadir métricas de calidad de conexión en tiempo real
 
----
 
-# 📋 **Resumen Ejecutivo**
-
-RoleDesk implementa un **ecosistema completo de oficina virtual** con tecnologías de vanguardia:
-
-🔐 **Autenticación empresarial** segura con Google OAuth  
-🗺️ **Espacios virtuales inmersivos** con editor visual avanzado  
-👥 **Presencia colaborativa** en tiempo real de todos los miembros  
-🎥 **Video chat inteligente** con activación automática por proximidad  
-🖥️ **Screen sharing profesional** con arquitectura optimizada  
-🎨 **Editor de mapas intuitivo** para diseñar espacios únicos  
-🏢 **Gestión organizacional** completa con roles y permisos  
-📱 **Experiencia moderna** optimizada para productividad máxima
-
-## **Estado del Proyecto:**
-- **✅ Core Features**: 100% implementadas y funcionales
-- **⚠️ Optimizations**: 85% - mejoras en video/screen sharing en progreso
-- **🚀 Production Ready**: Listo para uso empresarial con monitoreo continuo
-
-La aplicación está **completamente operacional** y lista para equipos remotos que buscan recrear la experiencia de colaboración presencial en un entorno virtual inmersivo, productivo y técnicamente robusto.
