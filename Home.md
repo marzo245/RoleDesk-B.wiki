@@ -12,12 +12,12 @@
 | 📑 **Páginas Principales** | 📋 **Descripción** |
 |---------------------------|-------------------|
 | **[Autor](./Autor)** | Información del equipo de desarrollo y contacto |
-| **[Resumen](./Resumen.md)** | Resumen ejecutivo del proyecto y objetivos |
-| **[Descripción](./Descripción.md)** | Antecedentes, problema y solución propuesta |
-| **[Historias de Usuario](./Historias-de-Usuario.md)** | Funcionalidades implementadas y casos de uso |
-| **[Arquitectura del Sistema](./Arquitectura-del-Sistema.md)** | Diseño técnico y diagramas |
-| **[Instalación y Configuración](./Instalación-y-Configuración.md)** | Guías de setup y deployment |
-| **[Documentación Técnica](./Documentación-Técnica.md)** | Detalles de implementación y APIs |spacios Virtuales Colaborativos
+| **[Resumen](./Resumen)** | Resumen ejecutivo del proyecto y objetivos |
+| **[Descripción](./Descripción)** | Antecedentes, problema y solución propuesta |
+| **[Historias de Usuario](./Historias-de-Usuario)** | Funcionalidades implementadas y casos de uso |
+| **[Arquitectura del Sistema](./Arquitectura-del-Sistema)** | Diseño técnico y diagramas |
+| **[Instalación y Configuración](./Instalación-y-Configuración)** | Guías de setup y deployment |
+| **[Documentación Técnica](./Documentación-Técnica)** | Detalles de implementación y APIs |spacios Virtuales Colaborativos
 ---
 
 ## ⚡ **¿Qué es RoleDesk?**
