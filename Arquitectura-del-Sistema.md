@@ -14,46 +14,7 @@ RoleDesk está construido con una **arquitectura simple y efectiva**, priorizand
 ---
 
 ## 🏢 **Arquitectura de Alto Nivel**
-
-```mermaid
-graph TB
-    subgraph "Client Layer"
-        WEB[Web Browser]
-        MOBILE[Mobile Browser]
-    end
-    
-    subgraph "Frontend"
-        NEXT[Next.js App]
-        PIXI[PixiJS Canvas]
-        AGORA[Agora WebRTC]
-    end
-    
-    subgraph "Backend Services"
-        API[Node.js API]
-        WS[Socket.IO Server]
-        AUTH[Auth Handler]
-    end
-    
-    subgraph "Cloud Services"
-        SUPA[(Supabase)]
-        OAUTH[Google OAuth]
-        CDN[Vercel CDN]
-    end
-    
-    WEB --> NEXT
-    MOBILE --> NEXT
-    NEXT --> API
-    NEXT --> WS
-    NEXT --> AGORA
-    PIXI --> NEXT
-    
-    API --> SUPA
-    WS --> SUPA
-    AUTH --> OAUTH
-    AUTH --> SUPA
-    
-    NEXT --> CDN
-```
+![image](https://github.com/user-attachments/assets/27575341-b1c9-440f-a0ff-0ea34421dd6a)
 
 ---
 
