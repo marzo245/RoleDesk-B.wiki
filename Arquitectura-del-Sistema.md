@@ -13,8 +13,9 @@ RoleDesk está construido con una **arquitectura simple y efectiva**, priorizand
 
 ---
 
-## 🏢 **Diagrama de infraestructura**
-![image](https://github.com/user-attachments/assets/27575341-b1c9-440f-a0ff-0ea34421dd6a)
+## 🏢 **Diagrama de arquitectura**
+
+![image](https://github.com/user-attachments/assets/aa54dd95-15f7-41a4-bdf1-e6dbe75a2026)
 
 ---
 
