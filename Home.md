@@ -11,7 +11,7 @@
 
 | 📑 **Páginas Principales** | 📋 **Descripción** |
 |---------------------------|-------------------|
-| **[Autor](./Autor.md)** | Información del equipo de desarrollo y contacto |
+| **[Autor](./Autor)** | Información del equipo de desarrollo y contacto |
 | **[Resumen](./Resumen.md)** | Resumen ejecutivo del proyecto y objetivos |
 | **[Descripción](./Descripción.md)** | Antecedentes, problema y solución propuesta |
 | **[Historias de Usuario](./Historias-de-Usuario.md)** | Funcionalidades implementadas y casos de uso |
