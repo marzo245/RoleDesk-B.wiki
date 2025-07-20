@@ -25,8 +25,9 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 | **🎨 Personalización** | Avatares y skins personalizables | ✅ Implementado | - |
 | **🚪 Navegación** | Sistema de teleportación entre salas | ✅ Implementado | - |
 | **🔗 Invitaciones** | Sistema de share links y gestión | ✅ Implementado | - |
-| **🔄 Reconexión** | Recuperación automática de conexiones | ✅ Implementado | - |
+
 | **🎯 Onboarding** | Landing page y experiencia de bienvenida | ✅ Implementado | - |
+| **🔐 Persistencia de Sesión** | Mantenimiento automático de sesiones activas | ✅ Implementado | - |
 
 
 ---
@@ -346,7 +347,7 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 
 ---
 
-## **Historia 12: Interface de Gestión de Realms**
+## **Historia 13: Interface de Gestión de Realms**
 
 **Como** owner de un realm  
 **Quiero** administrar la configuración de mi espacio  
@@ -366,26 +367,38 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 
 ---
 
-# 🔄 **Recuperación y Robustez**
 
-## **Historia 13: Sistema de Reconexión Automática**
+
+---
+
+# 🔐 **Persistencia de Sesión**
+
+## **Historia 14: Mantenimiento Automático de Sesiones**
 
 **Como** usuario  
-**Quiero** que la aplicación se reconecte automáticamente si pierdo conexión  
-**Para** no perder mi progreso o conversaciones
+**Quiero** que mi sesión se mantenga activa automáticamente  
+**Para** no tener que volver a iniciar sesión cada vez que uso la aplicación
 
 ### **¿Qué se implementó?**
-- **Modales de reconexión** (`DisconnectedModal.tsx`, `FailedToConnectModal.tsx`)
-- **Recuperación automática** de streams de video
-- **Reconexión de WebSocket** con Socket.io
-- **Preservación de estado** durante reconexiones
-- **Indicadores visuales** de estado de conexión
+- **Middleware de autenticación** (`middleware.ts`) que se ejecuta en cada request
+- **Refresh automático de sesiones** con `updateSession()` en cada navegación
+- **Gestión de cookies** para persistencia de tokens de acceso
+- **Validación automática** de tokens expirados con renovación transparente
+- **Protección de rutas** con redirección automática a login si no hay sesión
 
-### **Mecanismos de recuperación:**
-- Reintentos automáticos de conexión WebSocket
-- Restauración de posición de avatar
-- Recuperación de streams de video/audio
-- Preservación de estado de conversaciones
+### **Características técnicas:**
+- **Middleware global** que intercepta todas las requests
+- **Refresh automático** de sesiones expiradas via Supabase Auth
+- **Gestión de cookies** con opciones de seguridad (httpOnly, secure, sameSite)
+- **Validación en tiempo real** de tokens de acceso
+- **Reconexión automática** de WebSocket tras refresh de sesión
+
+### **Flujo de persistencia:**
+1. Usuario inicia sesión con Google OAuth
+2. Supabase genera tokens de acceso y refresh
+3. Middleware valida tokens en cada request
+4. Si el token expira, se renueva automáticamente
+5. Usuario permanece autenticado sin interrupciones
 
 ---
 
@@ -750,8 +763,8 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 ✅ **Personalización de avatares** con 80+ skins disponibles  
 ✅ **Sistema de teleportación** entre salas del espacio  
 ✅ **Invitaciones con share links** para acceso controlado  
-✅ **Reconexión automática** para robustez de conexiones  
 ✅ **Landing page atractiva** con onboarding claro  
+✅ **Persistencia automática** de sesiones activas  
 
 ## **Características Técnicas Destacadas**
 - **🔄 Dual Stream Architecture**: Streams separados para cámara y pantalla
@@ -766,8 +779,8 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 - **🎨 Avatar Customization**: Sistema de skins con 80+ personajes
 - **🚪 Teleportation System**: Navegación rápida entre áreas
 - **🔗 Share Link System**: Invitaciones seguras con tracking
-- **🔄 Auto-reconnection**: Recuperación robusta de conexiones
 - **🎯 User Onboarding**: Experiencia de bienvenida clara
+- **🔐 Session Persistence**: Mantenimiento automático de sesiones
 
 ---
 
