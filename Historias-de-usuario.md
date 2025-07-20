@@ -17,11 +17,17 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 | **👥 Presencia de Usuario** | Avatares y movimiento en tiempo real | ✅ Implementado | - |
 | **🎥 Comunicación A/V** | Video chat, cámara y micrófono | ✅ Implementado | ⚠️ Recuperación automática de conexiones |
 | **🖥️ Compartir Pantalla** | Screen sharing con cliente dual | ✅ Implementado | ⚠️ Optimización de streams y sincronización |
-| **�️ Zonas de Reunión** | Áreas especiales para llamadas automáticas | ✅ Implementado | - |
-| **�🎨 Editor de Mapas** | Herramientas de diseño de oficinas | ✅ Implementado | - |
+| **🏛️ Zonas de Reunión** | Áreas especiales para llamadas automáticas | ✅ Implementado | - |
+| **🎨 Editor de Mapas** | Herramientas de diseño de oficinas | ✅ Implementado | - |
 | **💾 Persistencia de Datos** | Base de datos y gestión de mapas | ✅ Implementado | - |
-| **🏢 Gestión de Organizaciones** | Administración de equipos y permisos | ✅ Implementado | - |
+| **🏢 Gestión de Organizaciones** | Creación y gestión básica de realms | ✅ Implementado | ⚠️ Sistema de roles granulares pendiente |
 | **🚀 Despliegue** | Infraestructura en la nube | ✅ Implementado | - |
+| **🎨 Personalización** | Avatares y skins personalizables | ✅ Implementado | - |
+| **🚪 Navegación** | Sistema de teleportación entre salas | ✅ Implementado | - |
+| **🔗 Invitaciones** | Sistema de share links y gestión | ✅ Implementado | - |
+| **🔄 Reconexión** | Recuperación automática de conexiones | ✅ Implementado | - |
+| **🎯 Onboarding** | Landing page y experiencia de bienvenida | ✅ Implementado | - |
+
 
 ---
 
@@ -174,9 +180,30 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 
 ---
 
+## **Historia 6: Personalización de Avatares**
+
+**Como** usuario  
+**Quiero** personalizar mi avatar con diferentes skins  
+**Para** expresar mi identidad en el espacio virtual
+
+### **¿Qué se implementó?**
+- **Sistema de skins** con 80+ personajes disponibles (`Character_001.png` a `Character_083.png`)
+- **Menú de selección** (`SkinMenu.tsx`) con preview animado
+- **Personaje animado** (`AnimatedCharacter.tsx`) con efectos visuales
+- **Persistencia de selección** en perfil de usuario
+- **Carga dinámica** de sprites de personajes
+
+### **Características técnicas:**
+- Biblioteca de sprites optimizada para diferentes dispositivos
+- Animaciones suaves con GSAP para transiciones
+- Sistema de caching para sprites frecuentemente usados
+- Validación de compatibilidad de sprites con diferentes mapas
+
+---
+
 # 🎥 **Comunicación Audio/Video**
 
-## **Historia 6: Video Chat por Proximidad**
+## **Historia 7: Video Chat por Proximidad**
 
 **Como** desarrollador trabajando remotamente  
 **Quiero** que el video chat se active cuando me acerco a compañeros  
@@ -205,7 +232,7 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 
 ---
 
-## **Historia 7: Compartir Pantalla** ⚠️
+## **Historia 8: Compartir Pantalla** ⚠️
 
 **Como** desarrollador en sesión de pair programming  
 **Quiero** compartir mi pantalla durante video chat  
@@ -246,7 +273,7 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 
 ---
 
-## **Historia 8: Testing y Configuración de Dispositivos**
+## **Historia 9: Testing y Configuración de Dispositivos**
 
 **Como** usuario  
 **Quiero** configurar y probar mis dispositivos antes de unirme a conversaciones  
@@ -268,9 +295,134 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 
 ---
 
+# 🚪 **Navegación Avanzada**
+
+## **Historia 10: Sistema de Teleportación**
+
+**Como** usuario  
+**Quiero** teleportarme entre diferentes salas del espacio  
+**Para** navegar rápidamente por áreas grandes
+
+### **¿Qué se implementó?**
+- **Tiles de teleportación** (`teleport-tile.png`) en editor
+- **Modal de teleportación** (`TeleportModal.tsx`) con selección de destino
+- **Lista de destinos** disponibles en el mapa
+- **Animación de transición** al teleportarse
+- **Validación de destinos** para evitar loops
+
+### **Características técnicas:**
+- Detección de colisiones con tiles especiales
+- Sistema de coordenadas para destinos
+- Transiciones suaves con animaciones
+- Validación de integridad de destinos
+
+---
+
+
+
+---
+
+# 🔗 **Gestión de Invitaciones y Acceso**
+
+## **Historia 11: Sistema de Invitaciones con Share Links**
+
+**Como** owner de un realm  
+**Quiero** compartir mi espacio con otros usando un enlace  
+**Para** que puedan unirse fácilmente sin configuración
+
+### **¿Qué se implementó?**
+- **Sistema de `share_id`** para enlaces de invitación
+- **URLs con parámetros** (`/play/[id]?shareId=...`)
+- **Redirección automática** después del login con parámetros preservados
+- **Tracking de realms visitados** (`updateVisitedRealms.ts`)
+- **Validación de permisos** basada en ownership vs shared access
+
+### **Flujo de invitación:**
+1. Owner genera share link desde panel de administración
+2. Comparte el enlace con invitados
+3. Invitados hacen clic y son redirigidos a login si no están autenticados
+4. Después del login, son llevados automáticamente al realm compartido
+5. Sistema registra la visita para futuras referencias
+
+---
+
+## **Historia 12: Interface de Gestión de Realms**
+
+**Como** owner de un realm  
+**Quiero** administrar la configuración de mi espacio  
+**Para** controlar quién tiene acceso y cómo funciona
+
+### **¿Qué se implementó?**
+- **Página de gestión** (`/manage/[id]`) con configuración básica
+- **Componente `ManageChild.tsx`** con controles de administración
+- **Configuración de `share_id`** para invitaciones
+- **Control de `only_owner`** para restringir acceso
+- **Interfaz intuitiva** para gestión básica
+
+### **Funcionalidades de administración:**
+- Regenerar share links para revocar acceso
+- Configurar permisos básicos de acceso
+- Gestionar configuraciones del realm
+
+---
+
+# 🔄 **Recuperación y Robustez**
+
+## **Historia 13: Sistema de Reconexión Automática**
+
+**Como** usuario  
+**Quiero** que la aplicación se reconecte automáticamente si pierdo conexión  
+**Para** no perder mi progreso o conversaciones
+
+### **¿Qué se implementó?**
+- **Modales de reconexión** (`DisconnectedModal.tsx`, `FailedToConnectModal.tsx`)
+- **Recuperación automática** de streams de video
+- **Reconexión de WebSocket** con Socket.io
+- **Preservación de estado** durante reconexiones
+- **Indicadores visuales** de estado de conexión
+
+### **Mecanismos de recuperación:**
+- Reintentos automáticos de conexión WebSocket
+- Restauración de posición de avatar
+- Recuperación de streams de video/audio
+- Preservación de estado de conversaciones
+
+---
+
+# 🎯 **Experiencia de Usuario**
+
+## **Historia 14: Landing Page y Onboarding**
+
+**Como** usuario nuevo  
+**Quiero** una página de bienvenida clara  
+**Para** entender qué es RoleDesk antes de registrarme
+
+### **¿Qué se implementó?**
+- **Landing page** (`page.tsx`) con diseño atractivo
+- **Personaje animado** como elemento visual
+- **Call-to-action** claro para comenzar
+- **Gradiente animado** de fondo
+- **Responsive design** para diferentes dispositivos
+
+### **Elementos de la landing page:**
+- Título principal con descripción clara
+- Botón de acción prominente
+- Personaje animado para engagement visual
+- Diseño moderno con gradientes y animaciones
+
+---
+
+
+
+---
+
+
+
+---
+
 # 🏢 **Gestión de Organizaciones**
 
-## **Historia 9: Creación y Administración de Realms**
+## **Historia 15: Creación y Administración de Realms**
 
 **Como** líder de equipo  
 **Quiero** crear espacios privados para mi organización  
@@ -278,31 +430,35 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 
 ### **¿Qué se implementó?**
 - **Creación de "realms"** (espacios organizacionales)
-- **Sistema de invitaciones** via email
-- **Control de acceso** granular por realm
-- **Dashboard de administración** completo
+- **Sistema de invitaciones** via share links
+- **Control de acceso básico** por realm (owner vs usuario)
+- **Interface de gestión** (`ManageChild.tsx`) con configuración básica
 - **Modal de creación** (`CreateRealmModal.tsx`) con configuración inicial
+
+**⚠️ Nota**: No existe un sistema de roles granulares (Viewer/Editor/Admin). El sistema se basa en Owner (control total) vs Usuario (participación básica).
 
 ---
 
-## **Historia 10: Gestión de Miembros**
+## **Historia 16: Gestión Básica de Acceso**
 
-**Como** administrador  
-**Quiero** controlar quién tiene acceso a nuestro espacio  
+**Como** owner de un realm  
+**Quiero** controlar quién tiene acceso a mi espacio  
 **Para** mantener seguridad y organización
 
 ### **¿Qué se implementó?**
-- **Lista de miembros** con distinción Owner/Usuario
-- **Funciones administrativas**: invitar/revocar acceso mediante share links
-- **Control de permisos** basado en propiedad del realm
-- **Notificaciones** de cambios en el equipo
-- **Dropdown de acciones** (`AccountDropdown.tsx`) para gestión rápida
+- **Distinción Owner/Usuario**: El creador del realm tiene control total
+- **Sistema de share links**: Invitar/revocar acceso mediante enlaces
+- **Control de acceso básico** basado en propiedad del realm
+- **Interface de gestión** (`ManageChild.tsx`) para configuración
+- **Dropdown de acciones** (`AccountDropdown.tsx`) para gestión básica
+
+**⚠️ Nota**: No existe gestión avanzada de miembros con roles granulares. El sistema se basa en ownership vs acceso compartido.
 
 ---
 
 # 🎨 **Editor de Espacios**
 
-## **Historia 11: Herramientas de Diseño**
+## **Historia 17: Herramientas de Diseño**
 
 **Como** diseñador de espacios  
 **Quiero** crear oficinas virtuales atractivas y funcionales  
@@ -330,7 +486,7 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 
 # 📱 **Experiencia de Usuario**
 
-## **Historia 12: Interface Responsiva**
+## **Historia 18: Interface Responsiva**
 
 **Como** usuario  
 **Quiero** que la aplicación funcione bien en diferentes dispositivos  
@@ -345,7 +501,7 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 
 ---
 
-## **Historia 13: Performance y Optimización**
+## **Historia 19: Performance y Optimización**
 
 **Como** usuario  
 **Quiero** que la aplicación sea rápida y fluida  
@@ -369,7 +525,7 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 
 # 💾 **Gestión de Datos y Persistencia**
 
-## **Historia 14: Almacenamiento y Sincronización de Mapas**
+## **Historia 20: Almacenamiento y Sincronización de Mapas**
 
 **Como** administrador de espacios  
 **Quiero** que mis mapas personalizados se guarden automáticamente  
@@ -398,7 +554,7 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 
 ---
 
-## **Historia 15: Zonas de Reunión Automáticas**
+## **Historia 21: Zonas de Reunión Automáticas**
 
 **Como** usuario colaborando en equipo  
 **Quiero** que se activen automáticamente espacios de reunión cuando me acerco a áreas específicas  
@@ -429,7 +585,7 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 
 # 💾 **Persistencia y Datos**
 
-## **Historia 16: Persistencia de Datos**
+## **Historia 22: Persistencia de Datos**
 
 **Como** owner de realm  
 **Quiero** que todos los cambios se guarden automáticamente  
@@ -460,7 +616,7 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 
 # 📊 **Monitoreo y Observabilidad**
 
-## **Historia 17: Monitoreo del Sistema**
+## **Historia 23: Monitoreo del Sistema**
 
 **Como** administrador del sistema  
 **Quiero** visibilidad completa del estado de la aplicación  
@@ -491,7 +647,7 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 
 # 🚀 **Infraestructura y Despliegue**
 
-## **Historia 18: Despliegue en Producción**
+## **Historia 24: Despliegue en Producción**
 
 **Como** equipo de desarrollo  
 **Queremos** una infraestructura confiable y escalable  
@@ -525,7 +681,7 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 
 ---
 
-## **Historia 17: Monitoreo y Observabilidad**
+## **Historia 25: Monitoreo y Observabilidad**
 
 **Como** administrador del sistema  
 **Quiero** monitorear el estado de la aplicación  
@@ -547,7 +703,7 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 
 ---
 
-## **Historia 18: Escalabilidad y Performance**
+## **Historia 26: Escalabilidad y Performance**
 
 **Como** producto en crecimiento  
 **Queremos** que el sistema escale automáticamente  
@@ -588,9 +744,14 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 ✅ **Screen sharing avanzado** con arquitectura de dual client  
 ✅ **Editor visual de mapas** con guardado automático en BD  
 ✅ **Sistema de presencia** en tiempo real via WebSockets  
-✅ **Gestión completa** de organizaciones y permisos  
+✅ **Gestión básica** de realms y acceso compartido  
 ✅ **Infraestructura escalable** con despliegue automático  
-✅ **Interface moderna** y completamente responsiva
+✅ **Interface moderna** y completamente responsiva  
+✅ **Personalización de avatares** con 80+ skins disponibles  
+✅ **Sistema de teleportación** entre salas del espacio  
+✅ **Invitaciones con share links** para acceso controlado  
+✅ **Reconexión automática** para robustez de conexiones  
+✅ **Landing page atractiva** con onboarding claro  
 
 ## **Características Técnicas Destacadas**
 - **🔄 Dual Stream Architecture**: Streams separados para cámara y pantalla
@@ -602,6 +763,11 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 - **🚀 Production Infrastructure**: Auto-scaling en Railway y Vercel
 - **💾 Data Persistence**: PostgreSQL con real-time sync via Supabase
 - **🔧 Development Tools**: Hot reload, TypeScript strict mode, debugging tools
+- **🎨 Avatar Customization**: Sistema de skins con 80+ personajes
+- **🚪 Teleportation System**: Navegación rápida entre áreas
+- **🔗 Share Link System**: Invitaciones seguras con tracking
+- **🔄 Auto-reconnection**: Recuperación robusta de conexiones
+- **🎯 User Onboarding**: Experiencia de bienvenida clara
 
 ---
 
@@ -625,6 +791,4 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 - Implementar watchdog para detección automática de streams corruptos
 - Mejorar la gestión de memoria con cleanup más agresivo
 - Optimizar timing de reconexiones tras cambios de dispositivos
-- Añadir métricas de calidad de conexión en tiempo real
-
-
+- Añadir métricas de calidad de conexión en tiempo real 
