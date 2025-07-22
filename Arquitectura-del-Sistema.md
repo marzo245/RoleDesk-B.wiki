@@ -203,7 +203,8 @@ function compressMapData(mapData: MapData): CompressedMapData {
 
 ## **☁️ Diagrama de infraestructura**
 
-![image](https://github.com/user-attachments/assets/86e8b27c-b872-4c34-bbbf-5de45b8b4273)
+<img width="832" height="987" alt="image" src="https://github.com/user-attachments/assets/adb3b455-e0c0-4ff3-8900-0b5f8cd7f487" />
+
 
 ### **🔧 Variables de Entorno**
 
