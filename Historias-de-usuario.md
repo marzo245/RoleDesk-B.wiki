@@ -70,7 +70,7 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 - **Gestión de miembros** con interface de administración (`ManageChild.tsx`)
 - **Links de invitación seguros** con regeneración para revocar acceso
 
-**⚠️ Nota**: No existe un sistema de roles granulares (Viewer/Editor/Admin). El sistema se basa en Owner (control total) vs Usuario (participación básica).
+
 
 ---
 
