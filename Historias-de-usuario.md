@@ -86,15 +86,14 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 - **Renderizado 2D con PixiJS** para performance optimizada
 - **Movimiento fluido** con teclas WASD implementado en `PixiApp.tsx`
 - **Sistema de colisiones** con paredes y objetos
-- **Múltiples tipos de espacios**: oficinas, salas de reuniones, áreas colaborativas
+- **Capas**: sitios donde no puedo pasar(muros, etc), piso y texturas piso u objetos puedo pasar por encima
 - **Navegación entre realms** diferentes organizaciones
 - **Mapas JSON personalizables** con sistema de tiles
 
 ### **Características técnicas:**
 - Motor de renderizado: PixiJS con `PixiEditor.tsx`
-- Mapas definidos en JSON (`defaultmap.json`, `officemap.json`)
+- Mapas definidos en JSON (`defaultmap.json`)
 - Sistema de coordenadas preciso para posicionamiento
-- Optimización de sprites y caching inteligente
 - **Zonas especiales de reunión** con detección automática de entrada/salida
 
 ### **Zonas de Reunión Automáticas:**
