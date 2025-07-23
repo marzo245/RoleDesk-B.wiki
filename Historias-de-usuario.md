@@ -25,7 +25,7 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 | **🎨 Personalización** | Avatares y skins personalizables | ✅ Implementado | - |
 | **🚪 Navegación** | Sistema de teleportación entre salas | ✅ Implementado | - |
 | **🔗 Invitaciones** | Sistema de share links y gestión | ✅ Implementado | - |
-
+| **🛡️ Gestión y Seguridad de Administración** | Administración visual, gestión de miembros, expulsión, cifrado y tokens | ✅ Implementado | - |
 | **🎯 Onboarding** | Landing page y experiencia de bienvenida | ✅ Implementado | - |
 | **🔐 Persistencia de Sesión** | Mantenimiento automático de sesiones activas | ✅ Implementado | - |
 
@@ -736,8 +736,99 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 - Caching inteligente de mapas frecuentemente usados
 - WebSocket connection pooling para mejor throughput
 
+# 🛡️ Épica: Gestión y Seguridad de Administración
+
+## **Historia 27: Visualización Mejorada de Administración**
+
+**Como** owner de un realm  
+**Quiero** ver una interfaz de administración moderna y clara con pestañas bien diferenciadas  
+**Para** navegar fácilmente entre General, Opciones de Compartir y Miembros
+
+**¿Qué se implementó?**
+- Pestañas visuales con botones grandes y resaltados para cada sección
+- Títulos destacados y separadores claros
+- Fondo y atmósfera consistente con el resto de la app
+- Diseño responsivo y profesional
+
 ---
 
+## **Historia 28: Lista de Conectados Visualmente Atractiva**
+
+**Como** owner de un realm  
+**Quiero** ver una lista de usuarios conectados con tarjetas visuales y badges de roles  
+**Para** identificar fácilmente quién está en mi espacio y distinguir al owner
+
+**¿Qué se implementó?**
+- Tarjetas con bordes, colores y badges para el owner
+- Nombre grande, UID pequeño y roomName visible
+- Botón de expulsar elegante y destacado
+- Iconos de usuario para mejor identificación visual
+
+---
+
+## **Historia 29: Expulsión de Usuarios desde la Administración**
+
+**Como** owner de un realm  
+**Quiero** poder expulsar a cualquier usuario conectado desde la administración  
+**Para** mantener el control del espacio en tiempo real
+
+**¿Qué se implementó?**
+- Botón de “Expulsar” junto a cada usuario (excepto el owner)
+- Expulsión inmediata y notificación visual
+- El usuario expulsado desaparece de la lista en tiempo real
+
+---
+
+## **Historia 30: Actualización Automática de Conectados**
+
+**Como** owner de un realm  
+**Quiero** que la lista de conectados se actualice automáticamente cada segundo  
+**Para** ver siempre el estado real del espacio sin recargar la página
+
+**¿Qué se implementó?**
+- Polling automático cada 1 segundo en la pestaña de miembros
+- Sincronización visual inmediata al conectar/desconectar usuarios
+
+---
+
+## **Historia 31: Gestión de Enlaces de Invitación Mejorada**
+
+**Como** owner de un realm  
+**Quiero** copiar o generar un nuevo enlace de invitación desde la administración  
+**Para** compartir el acceso a mi espacio de forma sencilla y segura
+
+**¿Qué se implementó?**
+- Botón para copiar el enlace actual
+- Botón para generar un nuevo enlace
+- Notificación visual de éxito al copiar o generar
+
+---
+
+## **Historia 32: Cifrado de Datos Sensibles**
+
+**Como** usuario y owner  
+**Quiero** que los datos sensibles (como credenciales y sesiones) estén cifrados en tránsito y en reposo  
+**Para** garantizar la privacidad y seguridad de la información
+
+**¿Qué se implementó?**
+- Uso de HTTPS en todas las comunicaciones
+- Cifrado de tokens y credenciales en la base de datos
+- Políticas de seguridad en Supabase y backend
+
+---
+
+## **Historia 33: Manejo Seguro de Tokens de Sesión**
+
+**Como** usuario  
+**Quiero** que los tokens de sesión se gestionen de forma segura y automática  
+**Para** evitar accesos no autorizados y mantener mi sesión protegida
+
+**¿Qué se implementó?**
+- Middleware de autenticación y refresh automático de tokens
+- Almacenamiento seguro de tokens en cookies httpOnly
+- Renovación transparente de sesión y protección contra expiración
+
+--- 
 # 🛠️ **Aspectos Técnicos Implementados**
 
 ## **Arquitectura del Sistema**
@@ -805,3 +896,4 @@ Las historias de usuario están organizadas por funcionalidades principales, des
 - Mejorar la gestión de memoria con cleanup más agresivo
 - Optimizar timing de reconexiones tras cambios de dispositivos
 - Añadir métricas de calidad de conexión en tiempo real 
+
